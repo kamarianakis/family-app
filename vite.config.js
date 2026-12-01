@@ -16,7 +16,7 @@ export default defineConfig({
       manifest: {
         name: 'MyFamilyApp',
         short_name: 'MyFamilyApp',
-        description: 'Ψώνια, λογαριασμοί, πληρωμές, ημερολόγιο και chat',
+        description: 'Ψώνια, ToDo, πληρωμές, ημερολόγιο και chat',
         lang: 'el',
         theme_color: '#0f766e',
         background_color: '#f6f7f9',

@@ -11,14 +11,14 @@ import { auth, db, googleProvider } from './firebase'
 import { useCol } from './hooks'
 import { disablePush, enablePush, pushStatus, refreshPush } from './push'
 import Shopping from './tabs/Shopping'
-import Bills from './tabs/Bills'
+import Todo from './tabs/Todo'
 import Payments from './tabs/Payments'
 import Calendar from './tabs/Calendar'
 import Chat from './tabs/Chat'
 
 const TABS = [
   { id: 'shopping', label: 'Ψώνια', icon: '🛒', C: Shopping },
-  { id: 'bills', label: 'Λογαριασμοί', icon: '🧾', C: Bills },
+  { id: 'todo', label: 'ToDo', icon: '✅', C: Todo },
   { id: 'payments', label: 'Πληρωμές', icon: '💶', C: Payments },
   { id: 'calendar', label: 'Ημερολόγιο', icon: '📅', C: Calendar },
   { id: 'chat', label: 'Chat', icon: '💬', C: Chat }
@@ -47,7 +47,7 @@ function Login({ error }) {
     <div className="login">
       <div className="logo">🏠</div>
       <h1>MyFamilyApp</h1>
-      <p>Ψώνια, λογαριασμοί, πληρωμές, ημερολόγιο και chat — μόνο για εμάς.</p>
+      <p>Ψώνια, ToDo, πληρωμές, ημερολόγιο και chat — μόνο για εμάς.</p>
       <button className="primary big" onClick={go} disabled={busy}>
         {busy ? 'Σύνδεση…' : 'Σύνδεση με Google'}
       </button>
@@ -86,9 +86,11 @@ class ErrorBoundary extends Component {
 export default function App() {
   const [user, setUser] = useState(undefined) // undefined = φορτώνει
   const [denied, setDenied] = useState(false)
-  const [tab, setTab] = useState(() =>
-    location.hash === '#chat' ? 'chat' : localStorage.getItem('tab') || 'shopping'
-  )
+  const [tab, setTab] = useState(() => {
+    if (location.hash === '#chat') return 'chat'
+    const saved = localStorage.getItem('tab')
+    return TABS.some((t) => t.id === saved) ? saved : 'shopping' // π.χ. το παλιό 'bills'
+  })
   const [push, setPush] = useState('off')
   const signedIn = !!user && !denied
   const [users, usersReady] = useCol('users', undefined, undefined, signedIn)

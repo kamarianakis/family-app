@@ -64,7 +64,7 @@ export const notifyChat = onDocumentCreated(
   }
 )
 
-// Γρήγορη προσθήκη στα ψώνια από το iPhone (Συντομεύσεις/Siri), χωρίς να ανοίξει η εφαρμογή.
+// Γρήγορη προσθήκη στο ToDo από το iPhone (Συντομεύσεις/Siri), χωρίς να ανοίξει η εφαρμογή.
 // Κάθε άτομο έχει δικό του μυστικό κλειδί (functions/.env, δεν ανεβαίνει στο GitHub).
 export const quickAdd = onRequest(
   { region: 'europe-west1', cors: false, maxInstances: 2 },
@@ -92,7 +92,7 @@ export const quickAdd = onRequest(
     }
     const batch = db.batch()
     items.forEach((text) =>
-      batch.set(db.collection('shopping').doc(), {
+      batch.set(db.collection('todos').doc(), {
         text,
         done: false,
         by: user.id,
